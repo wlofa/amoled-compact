@@ -233,7 +233,10 @@ body:has([data-testid="now-playing-bar"]:hover) :is([role="tooltip"], [data-enco
     gap: 10px;
     padding: 14px 16px var(--ac-deck-lift) !important;
   }
-  [data-testid="now-playing-bar"] > div > div:has(> [data-testid="now-playing-widget"]) {
+  /* song section: already shown in the panel above. Spotify renamed it
+     (now-playing-widget → now-playing-widget-v2) and added a wrapper
+     layer in late 2026; both versions are covered. */
+  [data-testid="now-playing-bar"] > div > div:has(> [data-testid^="now-playing-widget"], > div > [data-testid^="now-playing-widget"]) {
     display: none !important;
   }
   [data-testid="now-playing-bar"] > div > div {
@@ -313,18 +316,34 @@ body:has([data-testid="now-playing-bar"]:hover) :is([role="tooltip"], [data-enco
     flex: 0 0 auto !important;
     gap: 10px;
   }
-  [data-testid="now-playing-widget"] {
+  /* song section → just the cover (click it to open the panel). Covers
+     both Spotify's older layout and the late-2026 one (renamed parts plus
+     an extra wrapper layer, sized for the horizontal bar). */
+  [data-testid="now-playing-bar"] > div > div:has(> [data-testid^="now-playing-widget"], > div > [data-testid^="now-playing-widget"]) > div,
+  [data-testid^="now-playing-widget"] {
+    display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
     padding: 0 !important;
+    margin: 0 !important;
   }
-  [data-testid="now-playing-widget"] > :not([data-testid="CoverSlotCollapsed__container"]),
-  [data-testid="now-playing-bar"] > div > div:has(> [data-testid="now-playing-widget"]) > :not([data-testid="now-playing-widget"]) {
+  [data-testid^="now-playing-widget"] > :not([data-testid="CoverSlotCollapsed__container"], [data-testid="cover-art-container"]),
+  [data-testid="now-playing-bar"] > div > div:has(> [data-testid^="now-playing-widget"], > div > [data-testid^="now-playing-widget"]) > :not([data-testid^="now-playing-widget"]):not(:has([data-testid^="now-playing-widget"])) {
     display: none !important;
   }
-  [data-testid="cover-art-button"] div[style] {
+  [data-testid="cover-art-button"],
+  [data-testid="cover-art-button"] div[style],
+  [data-testid="cover-art-button"] img {
     width: var(--ac-rail-art) !important;
     height: var(--ac-rail-art) !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+  }
+  [data-testid="cover-art-button"] img {
+    object-fit: cover !important;
   }
   [data-testid="now-playing-bar"] > div > div:has(> [data-testid="player-controls"]) {
     flex: 1 1 auto !important;
